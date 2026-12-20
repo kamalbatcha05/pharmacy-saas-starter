@@ -48,9 +48,11 @@ The frontend is organized under `frontend/src/app` and `frontend/src/shared`; th
 | `SUPERADMIN_EMAIL` | Optional as a group | Set all three Super Admin bootstrap values to create the initial platform admin. |
 | `SUPERADMIN_NAME` | Optional as a group | Initial Super Admin display name. |
 | `SUPERADMIN_PASSWORD` | Optional as a group | Initial password; minimum 12 characters. |
-| `VITE_API_BASE_URL` | Yes for production frontend | API origin, e.g. `https://pharmacy-api.onrender.com`. Vite embeds it at build time. |
+| `VITE_API_BASE_URL` | Yes for production frontend | API origin, e.g. `https://pharmacy-api-w2dk.onrender.com`. Vite embeds it at build time. |
 
 Locally, `application-dev.yml` keeps the PostgreSQL defaults from `docker-compose.yml`, and the frontend falls back to `http://localhost:8080` only in Vite development mode. Never commit production credentials or use demo credentials in production.
+
+For Render, set the API's `FRONTEND_URL` to the exact browser origin of the deployed static site (scheme and hostname only, no path); multiple origins may be comma-separated. Set the frontend's `VITE_API_BASE_URL` to the API's HTTPS origin and redeploy/rebuild the frontend after changing it. The two values are independent and must match the actual Render service domains or custom domains.
 
 ## Build commands
 
@@ -70,8 +72,8 @@ The root `render.yaml` Blueprint provisions a Docker-based Spring Boot API (`pha
 
 1. Push this repository to GitHub and connect `kamalbatcha05/pharmacy-saas-starter` to Render.
 2. In Render, choose **New → Blueprint**, select the repository and deployment branch, and review the three resources before applying.
-3. During setup, enter `SUPERADMIN_EMAIL`, `SUPERADMIN_NAME`, and a strong `SUPERADMIN_PASSWORD` as secret values. Render generates `JWT_SECRET` and injects `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` from the private database. `FRONTEND_URL` and `VITE_API_BASE_URL` are set to the Blueprint's `pharmacy-frontend.onrender.com` and `pharmacy-api.onrender.com` origins. If you use custom domains or rename either service, update both URL values in `render.yaml` and redeploy.
-4. Wait for PostgreSQL, API, and static site deployment. Liquibase applies pending migrations at API startup. Verify `https://pharmacy-api.onrender.com/api/v1/health` returns `{"status":"healthy","service":"pharmacy-api"}`, then open the frontend at `https://pharmacy-frontend.onrender.com`. Swagger is at `https://pharmacy-api.onrender.com/swagger-ui.html`.
+3. During setup, enter `SUPERADMIN_EMAIL`, `SUPERADMIN_NAME`, and a strong `SUPERADMIN_PASSWORD` as secret values. Render generates `JWT_SECRET` and injects `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` from the private database. `FRONTEND_URL` and `VITE_API_BASE_URL` are set to the deployed `pharmacy-frontend-mq9i.onrender.com` and `pharmacy-api-w2dk.onrender.com` origins. If you use custom domains or rename either service, update both URL values in `render.yaml` and redeploy.
+4. Wait for PostgreSQL, API, and static site deployment. Liquibase applies pending migrations at API startup. Verify `https://pharmacy-api-w2dk.onrender.com/api/v1/health` returns `{"status":"healthy","service":"pharmacy-api"}`, then open the frontend at `https://pharmacy-frontend-mq9i.onrender.com`. Swagger is at `https://pharmacy-api-w2dk.onrender.com/swagger-ui.html`.
 5. To deploy later changes, run `./scripts/deploy-render.sh` from a checked-out branch. It runs backend tests, installs frontend dependencies from the lock file and builds the site, validates the Blueprint if the Render CLI is installed, then pushes the current branch to `origin`.
 
 ## Health and operational checks
