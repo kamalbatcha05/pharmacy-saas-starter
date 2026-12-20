@@ -34,7 +34,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        value: https://${{pharmacy-frontend.host}}
+        value: https://pharmacy-frontend.onrender.com
       - key: SUPERADMIN_EMAIL
         sync: false
       - key: SUPERADMIN_NAME
@@ -50,7 +50,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://${{pharmacy-api.host}}
+        value: https://pharmacy-api.onrender.com
     routes:
       - type: rewrite
         source: /*
