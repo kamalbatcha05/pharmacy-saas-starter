@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+  liquibase:
+    enabled: true
+
+app:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN}
+  jwt:
+    secret: ${JWT_SECRET}
+  bootstrap:
+    superadmin:
+      email: ${SUPERADMIN_EMAIL:}
+      name: ${SUPERADMIN_NAME:}
+      password: ${SUPERADMIN_PASSWORD:}

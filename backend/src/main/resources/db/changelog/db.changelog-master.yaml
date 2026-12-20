@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-core-schema
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/001-core.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 002-system-admins
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/002-superadmins.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 003-shop-subscriptions
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/003-shop-subscriptions.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 004-pharmacy-roles
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/004-pharmacy-roles.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 005-inventory-imports
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/005-inventory-imports.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 006-pos-sales
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/006-pos-sales.sql
+            relativeToChangelogFile: false
+  - changeSet:
+      id: 007-tablet-inventory-units
+      author: pharmacy
+      changes:
+        - sqlFile:
+            path: db/changelog/007-tablet-inventory-units.sql
+            relativeToChangelogFile: false

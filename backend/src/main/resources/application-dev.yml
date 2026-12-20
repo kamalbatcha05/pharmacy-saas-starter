@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pharmacy}
+    username: ${DB_USER:pharmacy}
+    password: ${DB_PASSWORD:pharmacy_dev}
+  liquibase:
+    enabled: true
+
+app:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:local-demo-jwt-secret-change-me-32bytes}
+  bootstrap:
+    superadmin:
+      email: ${SUPERADMIN_EMAIL:superadmin@medstock.local}
+      name: ${SUPERADMIN_NAME:Demo Superadmin}
+      password: ${SUPERADMIN_PASSWORD:SuperAdmin123!}
+
+logging:
+  level:
+    com.pharmacysaas: INFO

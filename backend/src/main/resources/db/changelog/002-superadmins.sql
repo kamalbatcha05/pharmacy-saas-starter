@@ -1,0 +1,5 @@
+CREATE TABLE system_admins (
+ id UUID PRIMARY KEY, email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(100) NOT NULL, full_name VARCHAR(160) NOT NULL,
+ active BOOLEAN NOT NULL DEFAULT true, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
