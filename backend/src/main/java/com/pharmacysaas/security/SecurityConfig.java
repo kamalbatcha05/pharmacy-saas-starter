@@ -38,7 +38,7 @@ public class SecurityConfig {
                 }))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/api/v1/auth/login", "/swagger-ui.html", "/swagger-ui/**",
-                                "/v3/api-docs/**").permitAll()
+                                "/v3/api-docs/**", "/api/v1/health").permitAll()
                         .requestMatchers("/api/v1/shops/*/subscription").hasRole("SUPERADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/v1/shops").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/shops/*/payment-settings").hasRole("ADMIN")
@@ -55,7 +55,7 @@ public class SecurityConfig {
 
     @Bean
     CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.cors.allowed-origin:http://localhost:5173}") String allowedOrigin) {
+            @Value("${app.cors.frontend-url:http://localhost:5173}") String allowedOrigin) {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of(allowedOrigin));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));

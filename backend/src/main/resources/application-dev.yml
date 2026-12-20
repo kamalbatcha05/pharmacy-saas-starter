@@ -6,9 +6,12 @@ spring:
   liquibase:
     enabled: true
 
+server:
+  port: ${SERVER_PORT:8080}
+
 app:
   cors:
-    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+    frontend-url: ${FRONTEND_URL:${CORS_ALLOWED_ORIGIN:http://localhost:5173}}
   jwt:
     secret: ${JWT_SECRET:local-demo-jwt-secret-change-me-32bytes}
   bootstrap:

@@ -28,7 +28,8 @@ springdoc:
     doc-expansion: none
 
 server:
-  port: ${PORT:${SERVER_PORT:8080}}
+  port: ${PORT:${SERVER_PORT:10000}}
+  address: 0.0.0.0
 
 app:
   jwt:

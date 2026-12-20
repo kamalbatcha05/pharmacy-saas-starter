@@ -12,8 +12,8 @@ public class HomeController {
         return Map.of(
                 "status", "ok",
                 "service", "pharmacy-api",
-                "frontend", "http://localhost:5173",
-                "apiDocs", "http://localhost:8080/swagger-ui.html"
+                "health", "/api/v1/health",
+                "apiDocs", "/swagger-ui.html"
         );
     }
 }

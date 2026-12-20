@@ -1,5 +1,11 @@
-const API_URL = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL
-  || 'http://localhost:8080').replace(/\/+$/, '');
+const configuredApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL;
+const apiUrl = configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:8080' : '');
+
+if (!apiUrl) {
+  throw new Error('VITE_API_BASE_URL must be set for production builds.');
+}
+
+const API_URL = apiUrl.replace(/\/+$/, '');
 
 type ApiOptions = { method?: string; token?: string; body?: unknown };
 
